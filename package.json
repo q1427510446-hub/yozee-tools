@@ -10,7 +10,7 @@
     "sync-assets": "node scripts/sync-assets.mjs",
     "start": "electron .",
     "dev": "npm run sync-assets && electron .",
-    "dist": "npm run sync-assets && electron-builder --win nsis portable --x64",
+    "dist": "npm run sync-assets && electron-builder --win nsis portable --x64 --publish never",
     "pack": "npm run sync-assets && electron-builder --win --dir"
   },
   "devDependencies": {

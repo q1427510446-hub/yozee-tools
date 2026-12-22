@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>商品图尺寸调整与批量导出免费工具｜1:1、3:4、4:5 JPG - YoZee</title>
+  <meta name="description" content="免费把商品图调整成 1:1 方图、3:4 或 4:5 竖图，支持白边补齐、居中裁切和 ZIP 打包下载。每批最多 3 张，浏览器本地处理，不上传原图。">
+  <link rel="canonical" href="https://yozee.xyz/tools/export">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="商品图尺寸调整与批量导出免费工具 - YoZee">
+  <meta property="og:description" content="浏览器本地调整商品图尺寸，导出 1:1、3:4、4:5 JPG 并打包下载。">
+  <meta property="og:url" content="https://yozee.xyz/tools/export">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/export.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/">全部免费工具</a>
+        <a href="/tools/preflight">上架前预检</a>
+        <a href="/tools/export" aria-current="page">尺寸调整导出</a>
+        <a href="/tools/listing">Listing 文案检查</a>
+        <a href="/">打开工作台</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container tool-page">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 无需登录</span>
+      <h1>商品图尺寸调整与批量导出</h1>
+      <p>免费版每批最多 3 张原图，支持 JPG、PNG、WebP；选择比例，预览并导出不同尺寸 JPG。全部在浏览器本地完成，原图不上传。</p>
+    </section>
+    <div class="tool-embed-wrap">
+      <div class="tool-embed card">
+        <header class="batch-top"><div class="toolname"><img alt="YoZee" src="/yz.svg"><span>YoZee · 免费尺寸工具</span></div><div class="privacy">批量导出 · 原图不上传</div></header>
+        <div class="batch-head"><div><h2>选择本地图片，预览不同构图，一次下载全部尺寸。</h2><p>免费版每批最多 3 张；需要 10 张批量导出可了解 YoZee 导出会员。</p></div>
+          <button class="primary" id="open"><svg viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>选择图片</button></div>
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden multiple>
+        <div class="workspace">
+          <section class="box" id="board">
+            <div class="rail"><h2>原图 <span id="count" class="counter"></span></h2><div class="buttons"><button class="small" id="restore">载入示例</button><button class="link" id="clear">清空</button></div></div>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="sourceInfo"><span id="sourceTitle"></span><span id="sourceSize"></span></div>
+            <div id="stage"></div>
+            <p id="status" role="status" aria-live="polite" class="status"></p>
+          </section>
+          <aside class="box">
+            <div class="flex"><h2>导出比例</h2><button class="small" id="all">全选</button></div>
+            <div class="options" id="options"></div>
+            <h2>构图方式</h2>
+            <div class="fit"><button aria-pressed="true" id="pad">白边补齐</button><button aria-pressed="false" id="crop">居中裁切</button></div>
+            <p id="hint"></p>
+            <div class="totals">
+              <div class="flex"><span>导出 JPG</span><span id="summary"></span></div>
+              <button class="primary" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 16v5h16v-5"/></svg><span id="buttonText">打包下载 ZIP</span></button>
+            </div>
+          </aside>
+        </div>
+        <footer id="expiry">免费版每批最多 3 张 · 浏览器本地处理 · 示例为 AI 生成图片</footer>
+      </div>
+    </div>
+    <div class="cta-box card tools-cta">
+      <p>需要按平台批量生成整套主图、场景图、卖点图？</p>
+      <div class="actions">
+        <a class="btn" href="/tools/preflight">先做上架前预检</a>
+        <a class="btn btn-primary" href="/">打开 YoZee 工作台 →</a>
+      </div>
+    </div>
+  </main>
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/preflight">免费预检</a> · <a href="/tools/listing">Listing 文案检查</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+  <dialog id="viewer"><div class="flex"><strong id="viewTitle"></strong><button id="close">关闭</button></div><img id="large" alt="导出效果预览"></dialog>
+  <script src="/tools/export.js" defer></script>
+</body>
+</html>

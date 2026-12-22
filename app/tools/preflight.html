@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>商品图上架前免费预检工具｜Shopee、Amazon、TikTok Shop 图片规范自检 - YoZee</title>
+  <meta name="description" content="上传商品图，选择 Shopee、Lazada、TikTok Shop、Amazon 或 Ozon，免费检查图片尺寸、平台比例和文案中的站外联系方式。浏览器本地完成，图片不上传。">
+  <link rel="canonical" href="https://yozee.xyz/tools/preflight">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="商品图上架前免费预检工具 - YoZee">
+  <meta property="og:description" content="选择目标平台，检查商品图尺寸与文案限制。本地处理，不上传图片。">
+  <meta property="og:url" content="https://yozee.xyz/tools/preflight">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/" >全部免费工具</a>
+        <a href="/tools/preflight" aria-current="page">上架前预检</a>
+        <a href="/tools/export">尺寸调整导出</a>
+        <a href="/">打开工作台</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 无需登录</span>
+      <h1>商品图上架前免费预检</h1>
+      <p>上传一张商品图，选择目标平台，立即检查图片短边尺寸、平台主图比例与文案里的站外联系方式。全部在浏览器本地完成，图片不会上传。</p>
+    </section>
+
+    <div class="tool-grid">
+      <section class="card panel">
+        <h2>选择商品图</h2>
+        <p class="subtitle">支持 JPG、PNG、WebP，单张不超过 20 MB。检查结果仅供上架前自检参考，以平台最新规则为准。</p>
+
+        <label class="drop" id="dropZone" for="imageFile">
+          <strong>点击选择商品图，或把图片拖到这里</strong>
+          <small id="dropHint">不会上传到服务器</small>
+          <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+
+        <div class="preview-row" id="previewRow" hidden>
+          <img id="previewImg" alt="商品图预览">
+          <div class="preview-meta">
+            <b id="fileName"></b>
+            <span id="fileMeta"></span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>目标平台</span>
+            <select id="platform"></select>
+          </label>
+          <label class="field">
+            <span>图片用途</span>
+            <select id="template">
+              <option value="white">白底主图 / 商品主图</option>
+              <option value="scene">场景图 / 细节图 / 卖点图</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>计划使用的比例</span>
+            <select id="ratio">
+              <option value="1:1">1:1 方图</option>
+              <option value="3:4">3:4 竖图</option>
+              <option value="4:5">4:5 竖图</option>
+              <option value="16:9">16:9 横图</option>
+              <option value="9:16">9:16 竖图</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>图片上的文案（可选）</span>
+            <textarea id="copy" maxlength="500" placeholder="粘贴计划叠加在图片上的文字，用于检查站外链接或联系方式。"></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="runCheck">开始免费预检</button>
+          <button type="button" class="btn btn-ghost" id="resetCheck">清空</button>
+          <span class="muted" id="formStatus" role="status"></span>
+        </div>
+
+        <div class="hint-box">
+          本地预检只覆盖部分常见规则：图片尺寸与大小、主图比例、Amazon 白底主图文案限制、TikTok Shop 商品图禁止叠加文字/Logo/水印/边框与站外联系方式。平台可能随时调整规则，请以卖家后台和官方公告为准。
+        </div>
+      </section>
+
+      <aside class="card panel result-card" aria-live="polite">
+        <div class="result-head">
+          <h2>预检结果</h2>
+          <span class="pill pill-neutral" id="resultPill">等待检查</span>
+        </div>
+        <p class="subtitle" id="resultSummary">上传图片并点击「开始免费预检」后，这里会显示可修改项与提醒。</p>
+        <div id="resultBody"></div>
+        <div class="cta-box">
+          <p>检查通过后，可以继续用 AI 生成整套商图。</p>
+          <a class="btn btn-primary" id="ctaStudio" href="/">打开 YoZee 工作台 →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/export">免费尺寸调整导出</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/tools/preflight.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>免费商品库与分类管理工具｜本地整理 SKU 与选品清单 - YoZee</title>
+  <meta name="description" content="免费的商品分类与商品库工具：按分类整理商品名称、SKU、备注，支持搜索、导出与导入 JSON。数据只保存在当前浏览器，不上传服务器。">
+  <link rel="canonical" href="https://yozee.xyz/tools/catalog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="免费商品库与分类管理工具 - YoZee">
+  <meta property="og:description" content="在浏览器本地整理商品分类、SKU 和上新备注，不上传、不同步。">
+  <meta property="og:url" content="https://yozee.xyz/tools/catalog">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/">全部免费工具</a>
+        <a href="/tools/catalog" aria-current="page">商品库</a>
+        <a href="/tools/preflight">上架前预检</a>
+        <a href="/tools/export">尺寸调整导出</a>
+        <a href="/tools/listing">Listing 检查</a>
+        <a href="/">打开工作台</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 本地商品库</span>
+      <h1>商品分类与商品库</h1>
+      <p>按自己的分类整理商品名称、SKU 和上新备注，支持搜索、导出和导入 JSON。数据只保存在当前浏览器本地，不会上传服务器，也不会同步到其他设备。</p>
+    </section>
+    <div id="catalogRoot"></div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/">全部免费工具</a> · <a href="/tools/preflight">上架前预检</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+
+  <dialog id="catalogDialog" class="tools-modal"></dialog>
+  <script type="module" src="/tools/catalog.js"></script>
+</body>
+</html>

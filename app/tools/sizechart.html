@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>免费尺码表生成器｜商品尺寸参数图在线制作 PNG - YoZee</title>
+  <meta name="description" content="免费制作商品尺码表/规格参数图：选择服饰上装、裤装、鞋或家居模板，填写实测尺寸，在浏览器本地生成清晰 PNG 尺码表并下载。">
+  <link rel="canonical" href="https://yozee.xyz/tools/sizechart">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="免费尺码表生成器 - YoZee">
+  <meta property="og:description" content="填写商品实测尺寸，本地生成可下载的尺码表/参数 PNG，支持中文和英文。">
+  <meta property="og:url" content="https://yozee.xyz/tools/sizechart">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/">全部免费工具</a>
+        <a href="/tools/preflight">上架前预检</a>
+        <a href="/tools/sizechart" aria-current="page">尺码表生成</a>
+        <a href="/tools/video">视频压缩</a>
+        <a href="/tools/catalog">商品库</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 本地生成 PNG</span>
+      <h1>商品尺码表 / 参数图生成器</h1>
+      <p>填写已核实的商品实测尺寸，选择上装、裤装、鞋或家居模板，直接生成清晰尺码表并下载 PNG。请用实物测量或供应商资料核对数字，全部在浏览器本地生成。</p>
+    </section>
+
+    <div class="tool-grid">
+      <section class="card panel">
+        <h2>填写尺码数据</h2>
+        <p class="subtitle">每行一个尺码，用逗号、中文逗号或 Tab 分隔；列顺序与上方“列标题”一致。</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>商品名称</span>
+            <input id="productName" type="text" maxlength="80" value="棉质圆领 T 恤" placeholder="例如：Unisex Cotton T-Shirt">
+          </label>
+          <label class="field">
+            <span>模板</span>
+            <select id="template">
+              <option value="tops">服饰上装</option>
+              <option value="pants">裤装</option>
+              <option value="shoes">鞋类</option>
+              <option value="home">家居 / 通用尺寸</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>表头语言</span>
+            <select id="language">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>单位</span>
+            <select id="unit">
+              <option value="cm">cm</option>
+              <option value="inch">inch</option>
+              <option value="">不标注单位</option>
+            </select>
+          </label>
+          <label class="field full">
+            <span>列标题（逗号分隔，2–8 列）</span>
+            <input id="columns" type="text" maxlength="200">
+          </label>
+          <label class="field full">
+            <span>尺码数据（每行一个尺码）</span>
+            <textarea id="rows" class="size-rows-input" maxlength="4000" spellcheck="false"></textarea>
+          </label>
+          <label class="field full">
+            <span>备注 / 测量说明（可选）</span>
+            <input id="note" type="text" maxlength="160" value="手工测量可能存在 1–2cm 误差，请以收到的实物为准。">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="generateBtn">生成尺码表预览</button>
+          <button type="button" class="btn btn-outline" id="downloadBtn" disabled>下载 PNG</button>
+          <button type="button" class="btn btn-outline" id="copyBtn" disabled>复制表格文本</button>
+          <span class="muted" id="status" role="status"></span>
+        </div>
+        <div class="hint-box">
+          模板只负责提供常用列名；不同平台、品类和尺码体系的测量口径不同，发布前请按目标市场和实物核对。不要用 AI 猜测未测量的尺寸。
+        </div>
+      </section>
+
+      <aside class="card panel">
+        <div class="result-head">
+          <h2>预览</h2>
+          <span class="pill pill-neutral" id="previewPill">等待生成</span>
+        </div>
+        <p class="subtitle" id="previewSummary">填写数据后点击「生成尺码表预览」，确认无误后下载 PNG。</p>
+        <div class="size-preview" id="previewWrap" hidden>
+          <canvas id="chartCanvas"></canvas>
+        </div>
+        <div class="cta-box">
+          <p>尺码表只是参数图，还需要主图、场景图和卖点图？</p>
+          <a class="btn btn-primary" href="/">打开 YoZee 工作台 →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/">全部免费工具</a> · <a href="/tools/preflight">上架前预检</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/tools/sizechart.js"></script>
+</body>
+</html>

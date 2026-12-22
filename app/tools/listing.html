@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listing 标题与文案合规检查工具｜字符数、敏感词、联系方式 - YoZee</title>
+  <meta name="description" content="免费检查跨境电商 Listing 标题字符/字节数、重复符号、站外联系方式、绝对化宣传用语和基础关键词密度。支持 Shopee、Lazada、TikTok Shop、Amazon、Ozon。">
+  <link rel="canonical" href="https://yozee.xyz/tools/listing">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Listing 标题与文案合规检查 - YoZee">
+  <meta property="og:description" content="提交前检查标题长度、敏感词、联系方式和关键词密度，减少上架返工。">
+  <meta property="og:url" content="https://yozee.xyz/tools/listing">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/">全部免费工具</a>
+        <a href="/tools/preflight">上架前预检</a>
+        <a href="/tools/export">尺寸调整导出</a>
+        <a href="/tools/listing" aria-current="page">Listing 文案检查</a>
+        <a href="/">打开工作台</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 无需登录</span>
+      <h1>Listing 标题与文案检查</h1>
+      <p>粘贴商品标题和卖点文案，检查字符/字节长度、站外联系方式、绝对化宣传词和基础关键词密度。数据只在浏览器本地处理。</p>
+    </section>
+
+    <div class="tool-grid">
+      <section class="card panel">
+        <h2>输入 Listing 内容</h2>
+        <p class="subtitle">参考上限以各平台常见规则整理，具体以后台最新提示为准。</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>目标平台</span>
+            <select id="platform"></select>
+          </label>
+          <label class="field">
+            <span id="limitLabel">参考标题上限</span>
+            <input id="titleLimit" type="number" min="20" max="500" value="120">
+          </label>
+          <label class="field full">
+            <span>商品标题</span>
+            <textarea id="title" maxlength="500" placeholder="粘贴商品标题，例如：304 Stainless Steel Insulated Tumbler 24H Cold"></textarea>
+          </label>
+          <label class="field full">
+            <span>卖点 / 五点描述 / 详情文案（可选）</span>
+            <textarea id="copy" maxlength="12000" placeholder="粘贴卖点或描述文字，用于检查联系方式、绝对化和功效类风险用语。"></textarea>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="runCheck">检查 Listing</button>
+          <button type="button" class="btn btn-ghost" id="resetCheck">清空</button>
+          <span class="muted" id="formStatus" role="status"></span>
+        </div>
+        <div class="hint-box">
+          该工具只做文本规则检查，不判断商标、专利、类目资质或平台最新政策。绝对化词语清单是通用经营提醒，不代表平台完整禁词库。
+        </div>
+      </section>
+
+      <aside class="card panel" aria-live="polite">
+        <div class="result-head">
+          <h2>检查结果</h2>
+          <span class="pill pill-neutral" id="resultPill">等待检查</span>
+        </div>
+        <p class="subtitle" id="resultSummary">输入标题后点击「检查 Listing」，这里会显示长度指标与修改建议。</p>
+        <div class="metric-grid" id="metrics"></div>
+        <div id="resultBody"></div>
+        <div class="cta-box">
+          <p>图片和文案都确认后，可以直接生成多平台商品套图。</p>
+          <a class="btn btn-primary" href="/">打开 YoZee 工作台 →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/preflight">上架前预检</a> · <a href="/tools/export">尺寸导出</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/tools/listing.js"></script>
+</body>
+</html>

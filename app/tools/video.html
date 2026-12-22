@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>商品视频压缩与 9:16 安全区预览｜免费本地处理 - YoZee</title>
+  <meta name="description" content="免费在浏览器本地把商品视频裁成 9:16、1:1 或 16:9，按目标体积（如 TikTok Shop 5MB）重编码，并预览短视频平台安全内容区。视频不上传服务器。">
+  <link rel="canonical" href="https://yozee.xyz/tools/video">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="商品视频压缩与 9:16 安全区预览 - YoZee">
+  <meta property="og:description" content="浏览器本地压缩商品视频、裁剪竖屏比例并预览安全区。">
+  <meta property="og:url" content="https://yozee.xyz/tools/video">
+  <meta property="og:image" content="https://yozee.xyz/yozee-zh.jpg">
+  <link rel="icon" type="image/svg+xml" href="/yz.svg">
+  <link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+  <header class="tool-header">
+    <nav class="container tool-nav" aria-label="主导航">
+      <a class="brand" href="/"><img src="/yz.svg" width="34" height="34" alt="">YoZee</a>
+      <div class="nav-links">
+        <a href="/tools/">全部免费工具</a>
+        <a href="/tools/preflight">上架前预检</a>
+        <a href="/tools/video" aria-current="page">视频压缩/安全区</a>
+        <a href="/tools/catalog">商品库</a>
+        <a href="/tools/export">尺寸导出</a>
+        <a href="/tools/listing">Listing 检查</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE TOOL · 本地视频处理</span>
+      <h1>商品视频压缩与 9:16 安全区预览</h1>
+      <p>选择本地商品视频，按 TikTok Shop / Shopee 等目标体积压缩并裁成竖屏比例，预览短视频界面可能遮挡的区域。全程在浏览器本地处理，视频不会上传服务器。</p>
+    </section>
+
+    <div class="video-grid">
+      <section class="card panel">
+        <h2>选择视频并设置导出</h2>
+        <p class="subtitle">建议使用 10–30 秒的商品短视频。浏览器需支持 MediaRecorder；不同浏览器可能导出 WebM 或 MP4。</p>
+
+        <label class="drop" id="videoDrop" for="videoFile">
+          <strong>点击选择商品视频，或拖到这里</strong>
+          <small>支持浏览器可播放的 MP4 / WebM / MOV 等视频；不会上传</small>
+          <input id="videoFile" type="file" accept="video/*">
+        </label>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>目标平台 / 体积预设</span>
+            <select id="platform">
+              <option value="tiktok">TikTok Shop（建议 ≤5 MB）</option>
+              <option value="shopee">Shopee（建议 ≤30 MB）</option>
+              <option value="general">通用（≤10 MB）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>输出画幅</span>
+            <select id="ratio">
+              <option value="9:16">9:16 竖屏（1080×1920 级）</option>
+              <option value="1:1">1:1 方图视频</option>
+              <option value="16:9">16:9 横屏</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>构图方式</span>
+            <select id="fit">
+              <option value="crop">居中裁切铺满</option>
+              <option value="pad">白边补齐完整画面</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>目标文件大小（MB）</span>
+            <input id="targetMB" type="number" min="1" max="100" step="1" value="5">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="exportBtn" disabled>压缩并导出视频</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">清空</button>
+          <span class="muted" id="status" role="status"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="video-output" id="videoOutput" hidden></div>
+
+        <div class="hint-box">
+          提示：TikTok Shop 商品列表视频常见上限为 5MB，Shopee 商品视频一般可到约 30MB，具体以对应站点后台上传提示为准。浏览器重编码速度取决于视频长度和设备性能；需要严格 MP4/指定编码时请再用剪辑软件确认。
+        </div>
+      </section>
+
+      <aside class="card panel">
+        <div class="result-head">
+          <h2>安全区预览</h2>
+          <span class="pill pill-neutral" id="metaPill">等待视频</span>
+        </div>
+        <div class="phone-preview" id="phonePreview">
+          <video id="previewVideo" controls playsinline hidden></video>
+          <div class="safe-overlay" id="safeOverlay" hidden></div>
+        </div>
+        <p class="safe-hint" id="safeHint">虚线内为建议保留安全区：底部约 25% 可能被标题/购物车遮挡，顶部约 10% 可能被导航遮挡；右侧保留少量边距。</p>
+        <div class="video-meta">
+          <div><span>分辨率</span><b id="metaResolution">-</b></div>
+          <div><span>时长</span><b id="metaDuration">-</b></div>
+          <div><span>原文件大小</span><b id="metaSize">-</b></div>
+          <div><span>导出画幅</span><b id="metaRatio">9:16</b></div>
+        </div>
+        <div class="cta-box">
+          <p>商品图也需要先检查尺寸与文案？</p>
+          <a class="btn" href="/tools/preflight">上架前预检 →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <span>YoZee · 跨境电商 AI 商品图工作台</span>
+      <span><a href="/tools/">全部免费工具</a> · <a href="/tools/preflight">上架前预检</a> · <a href="/">返回工作台</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/tools/video.js"></script>
+</body>
+</html>

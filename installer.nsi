@@ -2,7 +2,7 @@ Unicode True
 !include "MUI2.nsh"
 
 Name "YoZee Tools"
-OutFile "dist\YoZee-Tools-Setup-0.1.0.exe"
+OutFile "dist\YoZee-Tools-Setup-0.1.1.exe"
 InstallDir "$LOCALAPPDATA\Programs\YoZee Tools"
 InstallDirRegKey HKCU "Software\YoZee Tools" "InstallDir"
 RequestExecutionLevel user

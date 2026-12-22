@@ -1,9 +1,11 @@
-const { app, BrowserWindow, Menu, shell } = require("electron");
+const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require("electron");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const { createCatalogStore } = require("./storage.js");
 
 const APP_ROOT = path.join(__dirname, "app");
+const LOCAL_PORT = 33757;
 const WEBSITE = "https://yozee.xyz/";
 const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'";
 const MIME = {
@@ -60,6 +62,29 @@ function resolveFile(urlPath) {
   return full;
 }
 
+/* Product library persistence: always userData/product-library.json, independent of page origin. */
+let catalogStore = null;
+
+function getCatalogStore() {
+  if (!catalogStore) {
+    catalogStore = createCatalogStore(path.join(app.getPath("userData"), "product-library.json"));
+  }
+  return catalogStore;
+}
+
+ipcMain.on("yozee:catalog-load", (event) => {
+  event.returnValue = getCatalogStore().load();
+});
+
+ipcMain.on("yozee:catalog-save", (event, payload) => {
+  try {
+    getCatalogStore().save(payload);
+    event.returnValue = { ok: true };
+  } catch (err) {
+    event.returnValue = { ok: false, error: err?.message || "保存商品库失败" };
+  }
+});
+
 function startLocalServer() {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
@@ -81,16 +106,16 @@ function startLocalServer() {
         res.writeHead(302, { Location: "/tools/" });
         return res.end();
       }
-      if (pathname === "/tools/preflight/" || pathname === "/tools/export/" || pathname === "/tools/listing/" || pathname === "/tools/catalog/" || pathname === "/tools/video/" || pathname === "/tools/sizechart/") {
+      if (
+        pathname === "/tools/preflight/" ||
+        pathname === "/tools/export/" ||
+        pathname === "/tools/listing/" ||
+        pathname === "/tools/catalog/" ||
+        pathname === "/tools/video/" ||
+        pathname === "/tools/sizechart/"
+      ) {
         res.writeHead(302, { Location: pathname.slice(0, -1) });
         return res.end();
-      }
-      if (pathname === "/tools/preflight" || pathname.startsWith("/tools/preflight/") ||
-          pathname === "/tools/export" || pathname === "/tools/listing" || pathname.startsWith("/tools/listing/") ||
-          pathname === "/tools/catalog" || pathname === "/tools/video" || pathname === "/tools/sizechart" ||
-          pathname === "/tools/" || pathname === "/tools/index.html" || pathname === "/checks.js" ||
-          pathname === "/catalog.js" || pathname === "/yz.svg") {
-        // handled below
       }
       const file = resolveFile(pathname);
       if (!file) {
@@ -111,19 +136,29 @@ function startLocalServer() {
       if (req.method === "HEAD") return res.end();
       fs.createReadStream(file).pipe(res);
     });
-    server.on("error", reject);
-    server.listen(0, "127.0.0.1", () => resolve(server));
+    server.once("error", (err) => {
+      if (err?.code === "EADDRINUSE") {
+        reject(
+          new Error(
+            `本地端口 ${LOCAL_PORT} 已被其他程序占用，无法启动 YoZee Tools。请关闭占用该端口的程序后重试。`,
+          ),
+        );
+      } else {
+        reject(err);
+      }
+    });
+    server.listen(LOCAL_PORT, "127.0.0.1", () => resolve(server));
   });
 }
 
 let localServer = null;
+let mainWindow = null;
 
 async function createWindow() {
   localServer = await startLocalServer();
-  const port = localServer.address().port;
-  const origin = `http://127.0.0.1:${port}`;
+  const origin = `http://127.0.0.1:${LOCAL_PORT}`;
   Menu.setApplicationMenu(null);
-  const win = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1240,
     height: 860,
     minWidth: 960,
@@ -131,17 +166,21 @@ async function createWindow() {
     backgroundColor: "#f5f7fc",
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
     },
   });
-  win.webContents.setWindowOpenHandler(({ url }) => {
+  mainWindow.on("closed", () => {
+    mainWindow = null;
+  });
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith(origin)) return { action: "allow" };
     shell.openExternal(url);
     return { action: "deny" };
   });
-  win.webContents.on("will-navigate", (event, url) => {
+  mainWindow.webContents.on("will-navigate", (event, url) => {
     if (url.startsWith(origin + "/")) {
       const target = new URL(url);
       if (target.pathname === "/") {
@@ -153,22 +192,39 @@ async function createWindow() {
     event.preventDefault();
     shell.openExternal(url);
   });
-  await win.loadURL(`${origin}/tools/`);
+  await mainWindow.loadURL(`${origin}/tools/`);
 }
 
-app.whenReady().then(createWindow).catch((err) => {
-  console.error(err);
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
   app.quit();
-});
+} else {
+  app.on("second-instance", () => {
+    if (!mainWindow) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+  });
 
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
-});
+  app
+    .whenReady()
+    .then(createWindow)
+    .catch((err) => {
+      dialog.showErrorBox("YoZee Tools 启动失败", err?.message || String(err));
+      app.quit();
+    });
 
-app.on("activate", () => {
-  if (BrowserWindow.getAllWindows().length === 0) createWindow().catch(console.error);
-});
+  app.on("window-all-closed", () => {
+    if (process.platform !== "darwin") app.quit();
+  });
 
-app.on("before-quit", () => {
-  try { localServer?.close(); } catch {}
-});
+  app.on("activate", () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow().catch(console.error);
+  });
+
+  app.on("before-quit", () => {
+    try {
+      localServer?.close();
+    } catch {}
+  });
+}

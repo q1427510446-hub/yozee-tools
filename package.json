@@ -1,6 +1,6 @@
 {
   "name": "yozee-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "YoZee Tools - free, local-first cross-border e-commerce seller toolbox",
   "license": "MIT",
@@ -26,6 +26,8 @@
     },
     "files": [
       "main.js",
+      "preload.js",
+      "storage.js",
       "package.json",
       "app/**/*"
     ],

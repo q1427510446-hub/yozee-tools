@@ -1,4 +1,5 @@
 const STORAGE_KEY = "yozee:tools:catalog:v1";
+const desktopStore = globalThis.yozeeDesktop || null;
 const $ = (s) => document.querySelector(s);
 const root = $("#catalogRoot");
 const dialog = $("#catalogDialog");
@@ -55,7 +56,9 @@ function normalizeState(raw) {
 
 function load() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = "";
+    if (desktopStore?.loadCatalog) raw = desktopStore.loadCatalog();
+    if (!raw) raw = localStorage.getItem(STORAGE_KEY);
     return raw ? normalizeState(JSON.parse(raw)) : blankState();
   } catch {
     return blankState();
@@ -63,10 +66,19 @@ function load() {
 }
 
 function save() {
+  const payload = JSON.stringify(state);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    alert("浏览器本地存储不可用或空间不足，当前修改可能无法保存。请先导出 JSON 备份。");
+    if (desktopStore?.saveCatalog) {
+      const result = desktopStore.saveCatalog(payload);
+      if (!result?.ok) throw new Error(result?.error || "写入本地商品库失败");
+      return;
+    }
+    localStorage.setItem(STORAGE_KEY, payload);
+  } catch (e) {
+    alert(
+      "本地存储不可用或空间不足，当前修改可能无法保存。请先导出 JSON 备份。" +
+        (e?.message ? `（${e.message}）` : ""),
+    );
   }
 }
 

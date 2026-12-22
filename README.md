@@ -7,7 +7,7 @@ Free, local-first cross-border e-commerce seller toolbox for Windows.
 ## 功能（v0.1）
 
 - **上架前预检**：Shopee / Lazada / TikTok Shop / Amazon / Ozon 图片尺寸、主图比例、文字/Logo/水印/联系方式与体积提醒
-- **本地商品库**：按分类整理商品名称、SKU、备注；支持搜索、导出/导入 JSON，仅保存在当前电脑
+- **本地商品库**：按分类整理商品名称、SKU、备注；支持搜索、导出/导入 JSON，保存在当前电脑的 `userData/product-library.json`（网页版回退 localStorage）
 - **商品图尺寸调整与导出**：1:1 / 3:4 / 4:5、白边补齐/居中裁切、ZIP 打包
 - **商品视频压缩与安全区**：TikTok Shop 5MB / Shopee 30MB 等目标体积、9:16 / 1:1 / 16:9、安全区预览
 - **尺码表 / 参数图生成器**：上装/裤装/鞋/家居模板，中英文，导出 PNG
@@ -41,15 +41,15 @@ npm run dist
 
 产物在 `dist/`：
 
-- `YoZee-Tools-Setup-0.1.0.exe`（NSIS 安装包，约 94MB，可选安装目录、桌面和开始菜单快捷方式；由 `installer.nsi` 生成）
-- `YoZee-Tools-0.1.0-portable.zip`（免安装便携版，解压后运行 `YoZee Tools.exe`）
+- `YoZee-Tools-Setup-0.1.1.exe`（NSIS 安装包，可选安装目录、桌面和开始菜单快捷方式；由 `installer.nsi` 生成）
+- `YoZee-Tools-0.1.1-portable.zip`（免安装便携版，解压后运行 `YoZee Tools.exe`）
 - `win-unpacked/`（已打包的目录版，可直接运行 `YoZee Tools.exe`）
 
 也可以只构建目录版：`npm run pack`。
 
 如果本机访问 GitHub 下载 electron-builder 附加组件超时：
 1. 先运行 `npm run pack` 生成 `dist/win-unpacked/`；
-2. 用 NSIS `makensis installer.nsi` 编译安装包（脚本默认输出 `dist/YoZee-Tools-Setup-0.1.0.exe`）；
+2. 用 NSIS `makensis installer.nsi` 编译安装包（脚本默认输出 `dist/YoZee-Tools-Setup-0.1.1.exe`）；
 3. 用 7-Zip 或压缩工具将 `dist/win-unpacked/` 打成便携 zip。
 
 GitHub Actions 工作流在联网环境会直接运行 `npm run dist` 并上传 exe 构建产物。
@@ -61,8 +61,18 @@ GitHub Actions 工作流在联网环境会直接运行 `npm run dist` 并上传 
 - 如需引入第三方本地模型（如 ONNX Runtime / BiRefNet / IS-Net），请先逐个核对模型和运行时代码许可证后再添加
 - 不复制 AGPL 项目代码；不包含任何线上商业服务端、渠道密钥、用户数据或历史 `reports/`
 
-## 隐私
+## 隐私与本地存储
 
 - 图片压缩、预检、商品库、尺码表、Listing 检查、视频压缩全部在渲染进程本地执行
-- 商品库存储在当前应用/浏览器的 `localStorage`
+- **桌面端商品库写入 Electron `userData/product-library.json`**，通过 preload IPC 原子写入，与页面端口/origin 无关；刷新、关闭重开、升级版本都不会丢
+- 桌面端固定监听 `127.0.0.1:33757`（单实例锁）；不再使用随机端口，避免 localStorage origin 变化
+- 网页版 `catalog.js` 在没有桌面桥时回退 `localStorage`
 - 桌面端不发起外部统计请求；“打开 YoZee 网页工作台”由系统浏览器打开官网
+
+## 更新记录
+
+### v0.1.1
+
+- 修复 v0.1.0 商品库重启后丢失：桌面端改用固定端口 `33757`，商品库改存 `userData/product-library.json`
+- 新增 `preload.js` / `storage.js` 与原子写入，加入单实例锁和端口占用提示
+- 说明：v0.1.0 随机端口下保存的旧 localStorage 数据不在新 origin 中；如仍在运行旧版请先导出 JSON 备份
